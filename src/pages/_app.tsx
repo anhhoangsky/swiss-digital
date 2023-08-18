@@ -7,7 +7,7 @@ import type { FC, ReactNode } from 'react';
 
 import { TailwindIndicator } from '@/components/TailwindIndicator';
 import { siteConfig } from '@/config/site';
-import { fontSans, fontSerif } from '@/lib/fonts';
+import { fontSans } from '@/lib/fonts';
 import Providers from '@/lib/providers';
 import type { NextPageWithLayout } from '@/types';
 
@@ -41,13 +41,18 @@ const MyApp: FC<AppPropsWithLayout> = (props) => {
       <style jsx global>{`
         html {
           --font-sans: ${fontSans.style.fontFamily};
-          --font-serif: ${fontSerif.style.fontFamily};
         }
       `}</style>
       <div>
         <Providers>{getLayout(<Component {...pageProps} />)}</Providers>
         <TailwindIndicator />
-        <NextNProgress color="#fe10f4" startPosition={0.3} stopDelayMs={200} height={3} showOnShallow={true} />
+        <NextNProgress
+          color="hsl(var(--primary-main))"
+          startPosition={0.3}
+          stopDelayMs={200}
+          height={3}
+          showOnShallow={true}
+        />
       </div>
     </>
   );

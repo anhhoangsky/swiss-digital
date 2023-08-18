@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --foreground: 210, 3%, 47%;
 
     --light: 0 0% 100%;
 
@@ -18,12 +18,12 @@
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
 
-    --border: 220 11.11% 15.88%;
-    --input: 220 11.11% 15.88%;
+    --border: 0, 0%, 70%;
+    --input: 0, 0%, 70%;
 
     --primary: 240, 5.9%, 10%;
     --primary-foreground: 0, 0%, 98%;
-    --primary-main: 221.2 83.2% 53.3%;
+    --primary-main: 195 100% 44%;
 
     --light-gray: 210 20% 94%;
 
@@ -36,7 +36,7 @@
     --destructive: 0 99% 67%;
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 240 5% 64.9%;
+    --ring: 0, 0%, 80%;
 
     --radius: 0.5rem;
     --header-h: 6.5rem;

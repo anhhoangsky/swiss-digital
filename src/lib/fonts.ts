@@ -1,11 +1,7 @@
-import { Plus_Jakarta_Sans as FontSans, Urbanist as FontSerif } from 'next/font/google';
+import { Roboto as FontSans } from 'next/font/google';
 
 export const fontSans = FontSans({
   subsets: ['latin'],
   variable: '--font-sans',
-});
-
-export const fontSerif = FontSerif({
-  subsets: ['latin'],
-  variable: '--font-serif',
+  weight: ['100', '300', '400', '500', '700', '900'],
 });

@@ -2,12 +2,14 @@ import React from 'react';
 
 import { MainLayout } from '@/components/layouts';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
+import { Input } from '@/components/ui/input';
 import type { NextPageWithLayout } from '@/types';
 
 const IndexPage: NextPageWithLayout = () => {
   return (
-    <div>
+    <div className="container">
       <DateRangePicker />
+      <Input />
     </div>
   );
 };
