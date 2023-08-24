@@ -35,9 +35,9 @@ const DatePickerField = <T extends FieldValues>({ control, name, label, required
               <PopoverTrigger asChild>
                 <FormControl>
                   <div className="relative">
-                    <Icons.calendar className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
+                    <Icons.calendar className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
                     <Input
-                      className={cn('pl-8', className)}
+                      className={cn('pl-4', className)}
                       value={field.value ? dayjs(field.value).format('MMM DD, YYYY') : ''}
                       placeholder="Pick a date"
                       onChange={() => null}

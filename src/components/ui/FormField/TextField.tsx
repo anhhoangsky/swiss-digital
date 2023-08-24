@@ -11,6 +11,7 @@ interface Props<T extends FieldValues = FieldValues> extends InputProps {
   defaultValue?: FieldPathValue<T, FieldPath<T>>;
   label?: string;
   required?: boolean;
+  showMessage?: boolean;
 }
 
 const TextField = <T extends FieldValues>({
@@ -19,6 +20,7 @@ const TextField = <T extends FieldValues>({
   defaultValue,
   label,
   required,
+  showMessage = true,
   ...props
 }: Props<T>) => {
   return (
@@ -36,7 +38,7 @@ const TextField = <T extends FieldValues>({
           <FormControl>
             <Input {...field} {...props} />
           </FormControl>
-          <FormMessage className="mt-1 text-xs" />
+          {showMessage && <FormMessage className="mt-1 text-xs" />}
         </FormItem>
       )}
     />

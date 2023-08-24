@@ -1,0 +1,15 @@
+export { default as Address } from './Address';
+export { default as Eye } from './Eye';
+export { default as History } from './History';
+export { default as IconNotTick } from './IconNotTick';
+export { default as IconTick } from './IconTick';
+export { default as Lock } from './Lock';
+export { default as Personal } from './Personal';
+export { default as PersonalDetail } from './PersonalDetail';
+export { default as Ring } from './Ring';
+export { default as Signature } from './Signature';
+export { default as Successful } from './Successful';
+export { default as User } from './User';
+export { default as Verified } from './Verified';
+export { default as Wallet } from './Wallet';
+export { default as Webcam } from './Webcam';

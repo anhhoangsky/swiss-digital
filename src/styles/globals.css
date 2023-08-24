@@ -1,16 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import './step-progress.css';
 
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 210, 3%, 47%;
+    --foreground: 0, 0%, 35%;
 
     --light: 0 0% 100%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 0 4.8% 95.9%;
+    --muted-foreground: 0 3.8% 46.1%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
@@ -18,11 +19,11 @@
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
 
-    --border: 0, 0%, 70%;
+    --border: 210, 3%, 47%;
     --input: 0, 0%, 70%;
 
-    --primary: 240, 5.9%, 10%;
-    --primary-foreground: 0, 0%, 98%;
+    --primary: 195, 100%, 44%;
+    --primary-foreground: 0, 0%, 94%;
     --primary-main: 195 100% 44%;
 
     --light-gray: 210 20% 94%;
@@ -39,7 +40,8 @@
     --ring: 0, 0%, 80%;
 
     --radius: 0.5rem;
-    --header-h: 6.5rem;
+    --header-h: 4.375rem;
+    --footer-h: 4.25rem;
 
     --dark-gray: 0 0% 71%;
     --dark-stroke: 220 11% 16%;

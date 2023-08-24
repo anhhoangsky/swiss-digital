@@ -1,19 +1,17 @@
 import React from 'react';
 
-import { MainLayout } from '@/components/layouts';
-import { DateRangePicker } from '@/components/ui/date-range-picker';
-import { Input } from '@/components/ui/input';
+import SignUpLayout from '@/components/layouts/SignUpLayout';
+import SignUpPage from '@/modules/sign-up';
 import type { NextPageWithLayout } from '@/types';
 
 const IndexPage: NextPageWithLayout = () => {
   return (
     <div className="container">
-      <DateRangePicker />
-      <Input />
+      <SignUpPage />
     </div>
   );
 };
 
 export default IndexPage;
 
-IndexPage.getLayout = (page) => <MainLayout>{page}</MainLayout>;
+IndexPage.getLayout = (page) => <SignUpLayout>{page}</SignUpLayout>;

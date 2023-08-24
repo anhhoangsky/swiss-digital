@@ -16,7 +16,7 @@ export const inputVariants = cva(
         filled: 'bg-background',
       },
       inputSize: {
-        default: 'h-12 px-3 py-2 text-sm rounded-sm file:text-sm file:font-medium',
+        default: 'h-12 px-4 py-2 text-sm rounded-sm file:text-sm file:font-medium',
         sm: 'h-10 px-3 py-2 text-sm rounded-sm file:text-sm file:font-medium',
       },
     },
