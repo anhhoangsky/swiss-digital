@@ -61,7 +61,7 @@ const PersonalInformation: FCC<Props> = () => {
   // z.setErrorMap(errorMap);
   type ValidationSchema = z.infer<typeof schema>;
   const form = useForm<ValidationSchema>({
-    defaultValues: PERSONAL_INFO as ValidationSchema,
+    defaultValues: { ...PERSONAL_INFO, phoneCode: '1-US' } as ValidationSchema,
     resolver: zodResolver(schema),
   });
 
@@ -95,7 +95,12 @@ const PersonalInformation: FCC<Props> = () => {
             </div>
             <div className="flex gap-[10px]">
               <div className="w-1/4 min-w-[89px]">
-                <SelectPhoneCodeField name="phoneCode" placeholder="" control={form.control} data={countries} />
+                <SelectPhoneCodeField
+                  name="phoneCode"
+                  placeholder="Phone code"
+                  control={form.control}
+                  data={countries}
+                />
               </div>
               <div className="w-3/4">
                 <TextField name="phoneNumber" placeholder="Mobile Number" control={form.control} />

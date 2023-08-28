@@ -90,7 +90,7 @@ const IdentityDetail: FCC<Props> = () => {
               <div>
                 <SelectField
                   name="identificationType"
-                  placeholder=""
+                  placeholder="Identification Type"
                   control={form.control}
                   data={[
                     { label: 'Identification Type', value: 'default' },

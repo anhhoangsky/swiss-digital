@@ -1,11 +1,11 @@
-import { SelectValue } from '@radix-ui/react-select';
 import React, { useMemo, useState } from 'react';
 import type { Control, FieldPath, FieldPathValue, FieldValues } from 'react-hook-form';
 
 import { debounce } from '@/hooks/useDebounce';
+import { cn } from '@/lib/utils';
 
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '../form';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '../select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';
 
 interface IData {
   label: string;
@@ -35,10 +35,10 @@ const SelectPhoneCodeField = <T extends FieldValues>({
   const [searchValue, setSearchValue] = useState('');
   const handleSearch = debounce((value: string) => {
     setSearchValue(value);
-  }, 200);
+  }, 800);
 
   const filterData = useMemo(
-    () => data.filter((x) => x.label.toLowerCase().includes(searchValue.toLowerCase())),
+    () => data.filter((x) => x.value.toLowerCase().includes(searchValue.toLowerCase())),
     [data, searchValue]
   );
 
@@ -47,45 +47,49 @@ const SelectPhoneCodeField = <T extends FieldValues>({
       defaultValue={defaultValue}
       control={control}
       name={name}
-      render={({ field }) => (
-        <FormItem>
-          {label && (
-            <FormLabel>
-              {label} {required && <span className="text-red-500">*</span>}
-            </FormLabel>
-          )}
-          <Select
-            onValueChange={field.onChange}
-            defaultValue={field.value}
-            onOpenChange={(open) => {
-              if (!open) setSearchValue('');
-            }}
-          >
-            <FormControl>
-              <SelectTrigger className="relative w-full">
-                <SelectValue placeholder={props.placeholder} />
-              </SelectTrigger>
-            </FormControl>
-            <SelectContent>
-              <input
-                type="text"
-                className="z-30 h-12 w-full px-4 outline-none"
-                placeholder="search..."
-                onChange={(e) => handleSearch(e.target.value)}
-              />
-              {filterData.map((x) => (
-                <SelectItem key={x.value} value={x.value} className="flex items-center space-x-2">
-                  <div className="flex items-center space-x-2">
-                    {x.image && <img src={x.image!} alt="" className="h-6 w-6" />}
-                    <p>{x.label}</p>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <FormMessage className="mt-1 text-xs" />
-        </FormItem>
-      )}
+      render={({ field }) => {
+        return (
+          <FormItem>
+            {label && (
+              <FormLabel>
+                {label} {required && <span className="text-red-500">*</span>}
+              </FormLabel>
+            )}
+            <Select
+              onValueChange={field.onChange}
+              defaultValue={field.value}
+              onOpenChange={(open) => {
+                if (!open) setSearchValue('');
+              }}
+            >
+              <FormControl>
+                <SelectTrigger className={cn('w-full', props.className)}>
+                  <SelectValue placeholder={props.placeholder} />
+                </SelectTrigger>
+              </FormControl>
+
+              <SelectContent className={cn('w-1/2')}>
+                <div className="h-12">holder</div>
+                {filterData.map((x) => (
+                  <SelectItem key={x.value} value={x.value} className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2">
+                      {x.image && <img src={x.image!} alt="" className="h-6 w-6" />}
+                      <p>{x.label}</p>
+                    </div>
+                  </SelectItem>
+                ))}
+                <input
+                  type="text"
+                  className="fixed top-0 z-30 h-12 w-full p-4 outline-none"
+                  placeholder="search..."
+                  onChange={(e) => handleSearch(e.target.value)}
+                />
+              </SelectContent>
+            </Select>
+            <FormMessage className="mt-1 text-xs" />
+          </FormItem>
+        );
+      }}
     />
   );
 };

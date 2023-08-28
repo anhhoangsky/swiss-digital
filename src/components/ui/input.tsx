@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 export const inputVariants = cva(
   cn(
     'border-input border bg-transparent ring-offset-background placeholder:text-muted-foreground',
-    'focus-visible:ring-ring flex w-full file:border-0 file:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 placeholder:text-gray-500'
+    'focus-visible:ring-ring flex w-full file:border-0 file:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:bg-muted disabled:cursor-not-allowed disabled:opacity-50 placeholder:text-gray-500'
   ),
   {
     variants: {

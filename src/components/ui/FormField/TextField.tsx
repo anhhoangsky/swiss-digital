@@ -15,7 +15,6 @@ interface Props<T extends FieldValues = FieldValues> extends InputProps {
 }
 
 const TextField = <T extends FieldValues>({
-  className,
   control,
   defaultValue,
   label,
@@ -31,8 +30,9 @@ const TextField = <T extends FieldValues>({
       render={({ field }) => (
         <FormItem>
           {label && (
-            <FormLabel>
-              {label} {required && <span className="text-red-500">*</span>}
+            <FormLabel className="flex">
+              <p className="font-semibold">{label}</p>
+              {required && <span className="text-red-500">*</span>}
             </FormLabel>
           )}
           <FormControl>

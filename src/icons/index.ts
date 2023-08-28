@@ -1,4 +1,8 @@
 export { default as Address } from './Address';
+export { default as ArrowRight } from './ArrowRight';
+export { default as Camera } from './Camera';
+export { default as Copy } from './Copy';
+export { default as Exit } from './Exit';
 export { default as Eye } from './Eye';
 export { default as History } from './History';
 export { default as IconNotTick } from './IconNotTick';
