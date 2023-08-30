@@ -10,7 +10,7 @@ interface Props {}
 const TransactionHistory: FCC = (props: Props) => {
   return (
     <div>
-      <p className="m-[20px] text-2xl">Transaction History</p>
+      <p className="m-5 text-2xl">Transaction History</p>
       {transactions.map((item) => {
         const { time = '', title = '', quantity = '', unitPrice = '', totalPrice = '' } = item;
         return (

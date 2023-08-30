@@ -28,7 +28,7 @@ const PrivateKey: FCC<Props> = (props: Props) => {
   return (
     <div className="w-full">
       <p className="mb-[5px] text-xs font-normal">PrivateKey</p>
-      <div className="flex flex-row items-center justify-between rounded-md border-[1px] border-[#B4B4B4] bg-[#E9E9E9] p-[13px]">
+      <div className="border-dark-gray flex flex-row items-center justify-between rounded-md border-[1px] bg-[#E9E9E9] p-[13px]">
         <p>{isSecrect ? '****************************' : '1234-1313-13254-3135-465431'}</p>
         {isSecrect ? (
           <Eyes onClick={handleOpenModal} />

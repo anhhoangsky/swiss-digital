@@ -10,6 +10,7 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
+import { ROUTE } from '@/types';
 
 const Navbar = () => {
   return (
@@ -27,13 +28,13 @@ const Navbar = () => {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <Link href="/" legacyBehavior passHref>
+          <Link href={ROUTE.NEWS} legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>News</NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <Link href="/" legacyBehavior passHref>
+          <Link href={ROUTE.TRANSACTION_HISTORY} legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>Transaction History</NavigationMenuLink>
           </Link>
         </NavigationMenuItem>

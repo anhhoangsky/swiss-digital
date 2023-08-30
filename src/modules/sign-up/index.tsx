@@ -4,7 +4,6 @@ import { useKYCVerify } from '@/stores/KYCVerifyStore';
 import { useSignUpStore } from '@/stores/SignUpStore';
 import type { FCC } from '@/types';
 
-import ActionStepKyc from './components/ActionStepKyc';
 import ChoseInvestorsTypeStep from './components/ChoseInvestorsTypeStep';
 import AddressStep from './components/Individual/Address';
 import IdentityDetail from './components/Individual/IdentityDetail';
@@ -22,12 +21,7 @@ const SignUpPage: FCC<Props> = () => {
   return (
     <>
       <div className="flex h-full min-h-[calc(100vh-var(--footer-h)-var(--header-h))] flex-col justify-between pb-8">
-        {current === 'KYC_VERIFICATION' && (
-          <>
-            <KYCVerification />
-            <ActionStepKyc />
-          </>
-        )}
+        {current === 'KYC_VERIFICATION' && <KYCVerification />}
         {current === 'CHOOSE_TYPE' && <ChoseInvestorsTypeStep />}
         {current !== 'KYC_VERIFICATION' && current !== 'CHOOSE_TYPE' && <MultiStepProgressBar />}
         {current === 'PERSONAL_INFO' && <PersonalInformation />}

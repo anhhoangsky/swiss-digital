@@ -38,7 +38,7 @@ const MultiStepProgressBar: React.FC<IStepBarProps> = () => {
               </div>
               <p
                 className={cn('max-w-[87px] text-center text-sm font-medium sm:text-base', {
-                  'text-[#B4B4B4]': !accomplished,
+                  'text-dark-gray': !accomplished,
                 })}
               >
                 Personal Information
@@ -61,7 +61,7 @@ const MultiStepProgressBar: React.FC<IStepBarProps> = () => {
               </div>
               <p
                 className={cn('max-w-[87px] text-center text-sm font-medium sm:text-base', {
-                  'text-[#B4B4B4]': !accomplished,
+                  'text-dark-gray': !accomplished,
                 })}
               >
                 Address
@@ -84,7 +84,7 @@ const MultiStepProgressBar: React.FC<IStepBarProps> = () => {
               </div>
               <p
                 className={cn('max-w-[87px] text-center text-sm font-medium sm:text-base', {
-                  'text-[#B4B4B4]': !accomplished,
+                  'text-dark-gray': !accomplished,
                 })}
               >
                 ID Details
@@ -107,7 +107,7 @@ const MultiStepProgressBar: React.FC<IStepBarProps> = () => {
               </div>
               <p
                 className={cn('max-w-[87px] text-center text-sm font-medium sm:text-base', {
-                  'text-[#B4B4B4]': !accomplished,
+                  'text-dark-gray': !accomplished,
                 })}
               >
                 KYC
@@ -130,7 +130,7 @@ const MultiStepProgressBar: React.FC<IStepBarProps> = () => {
               </div>
               <p
                 className={cn('max-w-[87px] text-center text-sm font-medium sm:text-base', {
-                  'text-[#B4B4B4]': accomplished,
+                  'text-dark-gray': accomplished,
                 })}
               >
                 Token Wallet

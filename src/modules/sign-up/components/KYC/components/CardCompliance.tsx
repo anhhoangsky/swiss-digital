@@ -20,9 +20,9 @@ function CardCompliance(props: Props) {
       >
         <p className="text-title w-[50%] text-center text-base font-medium">{title}</p>
 
-        <div className="mt-[45px] flex flex-row items-center justify-center pl-[20px]">
+        <div className="mt-[45px] flex flex-row justify-center pl-[20px]">
           <IconTick />
-          <p className="text-sm"> {content}</p>
+          <p className="text-border ml-[10px] text-sm"> {content}</p>
         </div>
       </div>
     );
@@ -33,10 +33,10 @@ function CardCompliance(props: Props) {
       onClick={onClick}
       className="relative flex cursor-pointer flex-col items-center justify-center rounded-md pb-[20px] pl-[15px] pr-[15px] pt-[15px] shadow shadow-black/30 sm:w-[30%]"
     >
-      <p className="w-[50%] text-center text-base font-medium text-[#585858]">{title}</p>
-      <div className="mt-[45px] flex flex-row items-center justify-center pl-[20px]">
+      <p className="text-foreground w-[50%] text-center text-base font-medium">{title}</p>
+      <div className="mt-[45px] flex flex-row justify-center pl-[20px]">
         <IconNotTick />
-        <p className="text-sm text-[#74777A]"> {content}</p>
+        <p className="text-border ml-[10px] marker:text-sm"> {content}</p>
       </div>
     </div>
   );

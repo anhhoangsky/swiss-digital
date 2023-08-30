@@ -5,7 +5,7 @@ import type { FCC } from '@/types';
 
 import ComplianceAcceptance from './ComplianceAcceptance';
 import EligibilityConfirmation from './EligibilityConfirmation';
-import { KYCStep } from './utils/constanst';
+import { KYCStep } from './utils/constant';
 import VerifySuccessful from './VerifySuccessful';
 
 interface Props {}

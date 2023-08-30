@@ -6,6 +6,8 @@ export const ROUTE = {
   COLLECTION: '/collection',
   PRICING: '/pricing',
   LOGIN: '/login',
+  NEWS: '/news',
+  TRANSACTION_HISTORY: '/transaction-history',
 } as const;
 
 export type ROUTE_KEY = keyof typeof ROUTE;
@@ -20,4 +22,6 @@ export const MAPPING_ROUTE_TITLE: Record<ROUTE_KEY, string> = {
   PRICING: '',
   STUDIO: '',
   LOGIN: 'Login',
+  NEWS: 'News',
+  TRANSACTION_HISTORY: 'Transaction History',
 };

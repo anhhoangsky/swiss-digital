@@ -40,9 +40,9 @@ const Wallet: FCC = (props: Props) => {
   };
 
   return (
-    <div className="p-[20px]">
+    <div className="p-5">
       <p className="text-2xl">Wallet</p>
-      <div className="mt-[20px] md:grid md:grid-cols-2 md:gap-4">
+      <div className="mt-5 md:grid md:grid-cols-2 md:gap-4">
         <AccountId />
         <PrivateKey isSecrect={isSecrect} setIsSecrect={setIsSecrect} setOpenModalEnterPW={setOpenModalEnterPW} />
       </div>

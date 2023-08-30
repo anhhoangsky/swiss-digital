@@ -87,7 +87,7 @@ const ProfileForm: FCC<Props> = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-[26px] sm:gap-y-[30px] sm:pl-[34px] sm:pr-[45px]">
             <div>
               <TextField
-                className="border-[#B4B4B4] text-[#585858] disabled:bg-[#E7E7E7]"
+                className="text-foreground border-dark-gray disabled:bg-[#E7E7E7]"
                 label="First Name"
                 name="firstName"
                 disabled
@@ -98,7 +98,7 @@ const ProfileForm: FCC<Props> = () => {
             <div>
               <TextField
                 label="Last Name"
-                className="border-[#B4B4B4] text-[#585858] disabled:bg-[#E7E7E7]"
+                className="text-foreground border-dark-gray disabled:bg-[#E7E7E7]"
                 name="lastName"
                 disabled
                 placeholder="Last Name"
@@ -137,7 +137,7 @@ const ProfileForm: FCC<Props> = () => {
             <div>
               <TextField
                 label="ID"
-                className="border-[#B4B4B4] text-[#585858] disabled:bg-[#E7E7E7]"
+                className="text-foreground border-dark-gray disabled:bg-[#E7E7E7]"
                 name="id"
                 disabled
                 placeholder="ID"

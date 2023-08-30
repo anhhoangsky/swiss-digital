@@ -2,52 +2,26 @@ import React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { useKYCVerify } from '@/stores/KYCVerifyStore';
-import { useSignUpStore } from '@/stores/SignUpStore';
 
-import { KYCStep, TextProceedContinue } from './KYC/utils/constanst';
+import { TextProceedContinue } from './KYC/utils/constant';
 
-const ActionStepKyc = () => {
-  const { stepKyc, setStepKyc } = useKYCVerify();
-  const { prevStep, nextStep } = useSignUpStore();
-  const { cardCompliance, cardEligibility } = useKYCVerify();
+interface IActionStep {
+  functionBack: () => void;
+  functionContinue: () => void;
+  disabledContinue: boolean;
+}
 
-  const FunctionContinue = () => {
-    if (stepKyc === KYCStep.Eligibility) {
-      setStepKyc('ComplianceAcceptance');
-      return;
-    }
-
-    if (stepKyc === KYCStep.ComplianceAcceptance) {
-      setStepKyc('VerificationSuccessful');
-      return;
-    }
-    nextStep();
-  };
-
-  const FunctionBack = () => {
-    if (stepKyc === KYCStep.VerificationSuccessful) {
-      setStepKyc('ComplianceAcceptance');
-      return;
-    }
-
-    if (stepKyc === KYCStep.ComplianceAcceptance) {
-      setStepKyc('Eligibility');
-      return;
-    }
-    prevStep();
-  };
-
-  const disabledContinue =
-    (stepKyc === KYCStep.Eligibility && !cardEligibility) ||
-    (stepKyc === KYCStep.ComplianceAcceptance && !cardCompliance);
+const ActionStepKyc = (props: IActionStep) => {
+  const { functionBack, functionContinue, disabledContinue } = props;
+  const { stepKyc } = useKYCVerify();
 
   return (
     <>
       <div className="flex justify-between">
-        <Button variant="outline" onClick={FunctionBack}>
+        <Button variant="outline" onClick={functionBack}>
           Back
         </Button>
-        <Button variant="filled" disabled={disabledContinue} onClick={FunctionContinue}>
+        <Button variant="filled" disabled={disabledContinue} onClick={functionContinue}>
           {TextProceedContinue[stepKyc]}
         </Button>
       </div>
