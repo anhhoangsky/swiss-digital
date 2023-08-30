@@ -12,8 +12,7 @@ const EligibilityConfirmation: FCC = () => {
     <div className="flex h-full flex-col items-center  pl-[15%] pr-[15%] pt-[5%]">
       <p className="text-xl">Eligibility Confirmation</p>
       <div className="mt-[20px] flex w-full flex-col justify-between gap-4 sm:flex-row">
-        {listCardEligibility.map((item) => {
-          const { title = '', content = '' } = item;
+        {listCardEligibility.map(({ title = '', content = '' }) => {
           return (
             <CardVerifyEligibility
               onClick={() => setCardEligibility(title)}

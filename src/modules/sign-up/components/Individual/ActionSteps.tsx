@@ -13,12 +13,7 @@ const ActionSteps: FCC<Props> = () => {
   return (
     <>
       <div className="flex justify-between">
-        <Button
-          variant="outline"
-          onClick={() => {
-            prevStep();
-          }}
-        >
+        <Button variant="outline" onClick={prevStep}>
           Back
         </Button>
         <div className="flex gap-2">
@@ -31,7 +26,9 @@ const ActionSteps: FCC<Props> = () => {
           >
             Skip
           </Button>
-          <Button type="submit">Continue</Button>
+          <Button variant="filled" type="submit">
+            Continue
+          </Button>
         </div>
       </div>
     </>

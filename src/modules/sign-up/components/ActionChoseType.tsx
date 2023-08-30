@@ -22,11 +22,7 @@ const ActionChoseType: FCC<Props> = () => {
           Back
         </Button>
         <div className="flex gap-2">
-          <Button
-            onClick={() => {
-              nextStep();
-            }}
-          >
+          <Button variant="filled" onClick={nextStep}>
             Continue
           </Button>
         </div>

@@ -4,62 +4,64 @@ import type { SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { Button } from '@/components/ui/button';
 import { FormWrapper } from '@/components/ui/form';
 import { DatePickerField, SelectPhoneCodeField, TextField } from '@/components/ui/FormField';
 import { Personal } from '@/icons';
+import { COUNTRIES_LIST } from '@/lib/json/countries';
 import { useSignUpStore } from '@/stores/SignUpStore';
 import type { FCC } from '@/types';
 
-import { COUNTRIES_LIST } from '../../../../lib/json/countries';
-import ActionPersonalInformation from './ActionPersonalInformation';
 import StepWrapper from './StepWrapper';
 
 interface Props {}
 
+const schema = z.object({
+  firstName: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'First name is required field' };
+      },
+    })
+    .min(1, 'First name is required field'),
+  lastName: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Last name is required field' };
+      },
+    })
+    .nonempty('Last name is required field'),
+  phoneCode: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Phone code is required field' };
+      },
+    })
+    .nonempty('Phone code is required field'),
+  phoneNumber: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Phone number is required field' };
+      },
+    })
+    .nonempty('Phone number is required field'),
+  dob: z.date({
+    errorMap: (error, ctx) => {
+      return { message: 'Date of birth is required field' };
+    },
+  }),
+});
+
+type ValidationSchema = z.infer<typeof schema>;
+
 const PersonalInformation: FCC<Props> = () => {
   const {
     nextStep,
+    prevStep,
     setPersonalInfo,
     states: { PERSONAL_INFO },
   } = useSignUpStore();
-  const schema = z.object({
-    firstName: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'First name is required field' };
-        },
-      })
-      .min(1, 'First name is required field'),
-    lastName: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Last name is required field' };
-        },
-      })
-      .nonempty('Last name is required field'),
-    phoneCode: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Phone code is required field' };
-        },
-      })
-      .nonempty('Phone code is required field'),
-    phoneNumber: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Phone number is required field' };
-        },
-      })
-      .nonempty('Phone number is required field'),
-    dob: z.date({
-      errorMap: (error, ctx) => {
-        return { message: 'Date of birth is required field' };
-      },
-    }),
-  });
 
-  // z.setErrorMap(errorMap);
-  type ValidationSchema = z.infer<typeof schema>;
   const form = useForm<ValidationSchema>({
     defaultValues: { ...PERSONAL_INFO, phoneCode: '1-US' } as ValidationSchema,
     resolver: zodResolver(schema),
@@ -111,7 +113,15 @@ const PersonalInformation: FCC<Props> = () => {
             </div>
           </div>
         </div>
-        <ActionPersonalInformation />
+        <div className="flex justify-between">
+          <Button variant="outline" onClick={prevStep}>
+            Back
+          </Button>
+
+          <Button variant="filled" type="submit">
+            Continue
+          </Button>
+        </div>
       </StepWrapper>
     </FormWrapper>
   );

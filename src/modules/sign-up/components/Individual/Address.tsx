@@ -4,6 +4,7 @@ import type { SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { Button } from '@/components/ui/button';
 import { FormWrapper } from '@/components/ui/form';
 import { TextField } from '@/components/ui/FormField';
 import { Address } from '@/icons';
@@ -11,7 +12,6 @@ import type { IAddress } from '@/stores/SignUpStore';
 import { useSignUpStore } from '@/stores/SignUpStore';
 import type { FCC } from '@/types';
 
-import ActionIDDetail from './ActionIDDetail';
 import StepWrapper from './StepWrapper';
 
 interface Props {}
@@ -19,6 +19,7 @@ interface Props {}
 const AddressStep: FCC<Props> = () => {
   const {
     nextStep,
+    prevStep,
     setAddress,
     states: { ADDRESS },
   } = useSignUpStore();
@@ -90,7 +91,14 @@ const AddressStep: FCC<Props> = () => {
               </div>
             </div>
           </div>
-          <ActionIDDetail />
+          <div className="flex justify-between">
+            <Button variant="outline" onClick={prevStep}>
+              Back
+            </Button>
+            <Button variant="filled" type="submit">
+              Continue
+            </Button>
+          </div>
         </StepWrapper>
       </FormWrapper>
     </>

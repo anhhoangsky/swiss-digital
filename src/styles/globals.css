@@ -6,12 +6,13 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0, 0%, 35%;
+    --foreground: 210, 3%, 47%;
+    --title: 0, 0%, 35%; /*#585858*/
 
     --light: 0 0% 100%;
 
-    --muted: 0 4.8% 95.9%;
-    --muted-foreground: 0 3.8% 46.1%;
+    --muted: 0 0% 91%; /*#E7E7E7*/
+    --muted-foreground: 240 3.8% 46.1%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
@@ -19,11 +20,11 @@
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
 
-    --border: 210, 3%, 47%;
+    --border: 0, 0%, 70%;
     --input: 0, 0%, 70%;
 
-    --primary: 195, 100%, 44%;
-    --primary-foreground: 0, 0%, 94%;
+    --primary: 240, 5.9%, 10%;
+    --primary-foreground: 0, 0%, 98%;
     --primary-main: 195 100% 44%;
 
     --light-gray: 210 20% 94%;
@@ -47,15 +48,12 @@
     --dark-stroke: 220 11% 16%;
     --opacity-white-60: 0 0% 100% 0.6;
 
-    --success: 135 59% 49%;
-    --error: 0 99% 67%;
+    --success: 115 89% 28%;
+    --error: 0 67% 54%;
     --warning: 48 100% 50%;
-    --success-light: 135 59% 49%;
+    --success-light: 128 37% 88%;
     --error-light: 0 99% 67%;
     --warning-light: 48 43% 29%;
-
-    --surface: 220 11% 11%;
-    --dark-gray: 0 0% 71%;
 
     --divider: 240 85% 90%;
   }

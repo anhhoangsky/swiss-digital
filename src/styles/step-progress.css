@@ -1,5 +1,5 @@
 .indexedStep {
-  color: #b4b4b4;
+  color: hsl(var(--muted));
   width: 30px;
   height: 30px;
   font-size: 12px;
@@ -7,18 +7,18 @@
   border-radius: 50%;
   border-style: solid;
   border-width: 1px;
-  border-color: #b4b4b4;
+  border-color: hsl(var(--muted));
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .currentStep {
-  border-color: #00a7e1;
+  border-color: hsl(var(--primary-main));
 }
 
 .indexedStep.accomplished {
-  background-color: #00a7e1;
+  background-color: hsl(var(--primary-main));
   color: white;
   border-style: none;
 }
@@ -28,7 +28,7 @@
   line-height: 1;
   border-radius: 10px;
   position: relative;
-  background-color: #b4b4b4;
+  background-color: hsl(var(--muted));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -63,7 +63,7 @@
   top: 0;
   bottom: 0;
   border-radius: 10px;
-  background: #00a7e1;
+  background: hsl(var(--primary-main));
   z-index: -1;
 }
 

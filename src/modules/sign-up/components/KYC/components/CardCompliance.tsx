@@ -16,13 +16,13 @@ function CardCompliance(props: Props) {
     return (
       <div
         onClick={onClick}
-        className="relative flex cursor-pointer flex-col items-center justify-center rounded-md border-[2px] border-[#00A7E1] pb-[20px]  pl-[15px] pr-[15px] pt-[15px] shadow shadow-black/30 sm:w-[30%]"
+        className="border-primary-main relative flex cursor-pointer flex-col items-center justify-center rounded-md border-[2px] pb-[20px]  pl-[15px] pr-[15px] pt-[15px] shadow shadow-black/30 sm:w-[30%]"
       >
-        <p className="w-[50%] text-center text-base font-medium text-[#585858]">{title}</p>
+        <p className="text-title w-[50%] text-center text-base font-medium">{title}</p>
 
         <div className="mt-[45px] flex flex-row items-center justify-center pl-[20px]">
           <IconTick />
-          <p className="text-sm text-[#74777A]"> {content}</p>
+          <p className="text-sm"> {content}</p>
         </div>
       </div>
     );

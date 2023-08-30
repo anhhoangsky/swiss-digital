@@ -4,65 +4,66 @@ import type { SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { Button } from '@/components/ui/button';
 import { FormWrapper } from '@/components/ui/form';
 import { DatePickerField, SelectField, TextField } from '@/components/ui/FormField';
 import { PersonalDetail } from '@/icons';
 import { useSignUpStore } from '@/stores/SignUpStore';
 import type { FCC } from '@/types';
 
-import ActionIDDetail from './ActionIDDetail';
 import StepWrapper from './StepWrapper';
+
+const schema = z.object({
+  passport: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Passport is required field' };
+      },
+    })
+    .min(1, 'Passport is required field'),
+  issuingCountry: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Issuing country is required field' };
+      },
+    })
+    .nonempty('Issuing country is required field'),
+  issuanceDate: z.date({
+    errorMap: (error, ctx) => {
+      return { message: 'Issuance Date is required field' };
+    },
+  }),
+  expDate: z.date({
+    errorMap: (error, ctx) => {
+      return { message: 'Expiration Date is required field' };
+    },
+  }),
+  nationality: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Nationality is required field' };
+      },
+    })
+    .min(1, 'Nationality is required field'),
+  identificationType: z
+    .string({
+      errorMap: (error, ctx) => {
+        return { message: 'Identification is required field' };
+      },
+    })
+    .min(1, 'Identification is required field'),
+});
+type ValidationSchema = z.infer<typeof schema>;
 
 interface Props {}
 
 const IdentityDetail: FCC<Props> = () => {
   const {
+    prevStep,
     nextStep,
     setIDDetail,
     states: { ID_DETAIL },
   } = useSignUpStore();
-
-  const schema = z.object({
-    passport: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Passport is required field' };
-        },
-      })
-      .min(1, 'Passport is required field'),
-    issuingCountry: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Issuing country is required field' };
-        },
-      })
-      .nonempty('Issuing country is required field'),
-    issuanceDate: z.date({
-      errorMap: (error, ctx) => {
-        return { message: 'Issuance Date is required field' };
-      },
-    }),
-    expDate: z.date({
-      errorMap: (error, ctx) => {
-        return { message: 'Expiration Date is required field' };
-      },
-    }),
-    nationality: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Nationality is required field' };
-        },
-      })
-      .min(1, 'Nationality is required field'),
-    identificationType: z
-      .string({
-        errorMap: (error, ctx) => {
-          return { message: 'Identification is required field' };
-        },
-      })
-      .min(1, 'Identification is required field'),
-  });
-  type ValidationSchema = z.infer<typeof schema>;
 
   const form = useForm<ValidationSchema>({
     defaultValues: ID_DETAIL as ValidationSchema,
@@ -113,7 +114,15 @@ const IdentityDetail: FCC<Props> = () => {
               </div>
             </div>
           </div>
-          <ActionIDDetail />
+          <div className="flex justify-between">
+            <Button variant="outline" onClick={prevStep}>
+              Back
+            </Button>
+
+            <Button variant="filled" type="submit">
+              Continue
+            </Button>
+          </div>
         </StepWrapper>
       </FormWrapper>
     </>

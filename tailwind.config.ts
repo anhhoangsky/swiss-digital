@@ -42,6 +42,7 @@ module.exports = {
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         surface: 'hsl(var(--surface))',
+        title: 'hsl(var(--title))',
         background: {
           DEFAULT: 'hsl(var(--background))',
         },

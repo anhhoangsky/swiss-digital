@@ -4,16 +4,20 @@ import type { SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { Button } from '@/components/ui/button';
 import { FormWrapper } from '@/components/ui/form';
 import { PersonalDetail, Signature, Webcam } from '@/icons';
+import { useSignUpStore } from '@/stores/SignUpStore';
 import type { FCC } from '@/types';
 
-import ActionKYC from './ActionKYC';
 import StepWrapper from './StepWrapper';
 
 interface Props {}
 
 const KYCStep: FCC<Props> = () => {
+  const nextStep = useSignUpStore.use.nextStep();
+  const prevStep = useSignUpStore.use.prevStep();
+
   const form = useForm<any>({
     defaultValues: {},
     resolver: zodResolver(z.object({})),
@@ -48,7 +52,14 @@ const KYCStep: FCC<Props> = () => {
               </div>
             </div>
           </div>
-          <ActionKYC />
+          <div className="flex justify-between">
+            <Button variant="outline" onClick={prevStep}>
+              Back
+            </Button>
+            <Button variant="filled" onClick={nextStep}>
+              Start Verification
+            </Button>
+          </div>
         </StepWrapper>
       </FormWrapper>
     </>

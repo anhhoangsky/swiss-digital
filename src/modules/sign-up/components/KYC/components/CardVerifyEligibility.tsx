@@ -20,7 +20,7 @@ function CardVerifyEligibility(props: Props) {
           <div className="h-[100%] w-[100%] rounded-[5px] bg-[#00A7E1]" />
         </div>
         <p className="w-[50%] text-center text-base font-medium text-[#585858]">{title}</p>
-        <p className="mt-[60px] text-center text-sm text-[#74777A]"> {content}</p>
+        <p className="mt-[60px] text-center text-sm"> {content}</p>
       </div>
     );
   }
@@ -34,8 +34,8 @@ function CardVerifyEligibility(props: Props) {
         onClick={onClick}
         className="absolute left-[12px] top-[12px] h-[20px] w-[20px] rounded-[10px] border-2 border-[#00A7E1]"
       />
-      <p className="w-[50%] text-center text-base font-medium text-[#585858]">{title}</p>
-      <p className="mt-[60px] text-center text-sm text-[#74777A]"> {content}</p>
+      <p className="text-title w-[50%] text-center text-base font-medium">{title}</p>
+      <p className="mt-[60px] text-center text-sm"> {content}</p>
     </div>
   );
 }

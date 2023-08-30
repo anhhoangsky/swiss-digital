@@ -10,6 +10,7 @@ const ActionStepKyc = () => {
   const { stepKyc, setStepKyc } = useKYCVerify();
   const { prevStep, nextStep } = useSignUpStore();
   const { cardCompliance, cardEligibility } = useKYCVerify();
+
   const FunctionContinue = () => {
     if (stepKyc === KYCStep.Eligibility) {
       setStepKyc('ComplianceAcceptance');
@@ -46,7 +47,7 @@ const ActionStepKyc = () => {
         <Button variant="outline" onClick={FunctionBack}>
           Back
         </Button>
-        <Button disabled={disabledContinue} onClick={FunctionContinue}>
+        <Button variant="filled" disabled={disabledContinue} onClick={FunctionContinue}>
           {TextProceedContinue[stepKyc]}
         </Button>
       </div>
