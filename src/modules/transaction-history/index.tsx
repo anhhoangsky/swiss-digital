@@ -9,7 +9,7 @@ interface Props {}
 
 function TransactionHistory(props: Props) {
   return (
-    <div className="py-[20px]">
+    <div className="py-5">
       <div className="flex flex-col justify-between md:flex-row">
         <p className="pb-[10px] text-[28px] font-normal md:pb-0">Transaction History</p>
         <SearchBox />

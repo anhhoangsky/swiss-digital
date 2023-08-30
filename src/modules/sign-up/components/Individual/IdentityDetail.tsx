@@ -79,7 +79,7 @@ const IdentityDetail: FCC<Props> = () => {
     <>
       <FormWrapper form={form} onSubmit={handleSubmit}>
         <StepWrapper>
-          <div className="my-12 pb-5 pl-[20px] pt-[17px] shadow-md sm:my-0">
+          <div className="my-12 pb-5 pl-5 pt-[17px] shadow-md sm:my-0">
             <div className="mb-[17px] flex items-center gap-[10px]">
               <PersonalDetail />
               <p className="text-xl">ID Details</p>

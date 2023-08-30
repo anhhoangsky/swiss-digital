@@ -16,7 +16,7 @@ import PrivateKey from './components/PrivateKey';
 interface Props {}
 
 const Wallet: FCC = (props: Props) => {
-  const [isSecrect, setIsSecrect] = useState(true);
+  const [isSecret, setIsSecret] = useState(true);
   const [openModalEnterPW, setOpenModalEnterPW] = useState(false);
   const schema = z.object({
     password: z
@@ -36,7 +36,7 @@ const Wallet: FCC = (props: Props) => {
 
   const handleSubmit = (values: ValidationSchema) => {
     setOpenModalEnterPW(false);
-    setIsSecrect(false);
+    setIsSecret(false);
   };
 
   return (
@@ -44,16 +44,16 @@ const Wallet: FCC = (props: Props) => {
       <p className="text-2xl">Wallet</p>
       <div className="mt-5 md:grid md:grid-cols-2 md:gap-4">
         <AccountId />
-        <PrivateKey isSecrect={isSecrect} setIsSecrect={setIsSecrect} setOpenModalEnterPW={setOpenModalEnterPW} />
+        <PrivateKey isSecret={isSecret} setIsSecret={setIsSecret} setOpenModalEnterPW={setOpenModalEnterPW} />
       </div>
       {openModalEnterPW && (
         <ModalWrapper>
           <FormWrapper form={form} onSubmit={handleSubmit}>
-            <div className="flex flex-row items-center justify-between p-[20px] shadow shadow-black/30">
+            <div className="flex flex-row items-center justify-between p-5 shadow shadow-black/30">
               <p className="text-base font-normal">Password</p>
               <Exit onClick={() => setOpenModalEnterPW(false)} />
             </div>
-            <div className="w-[350px] p-[20px] text-right">
+            <div className="w-[350px] p-5 text-right">
               <TextField className="text-left" name="password" placeholder="Enter Password" control={form.control} />
               <Button className="mt-[30px]" type="submit">
                 Confirm

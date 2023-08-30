@@ -20,7 +20,7 @@ const AvatarImg: FCC<Props> = ({ onChange, file, initUrl }) => {
       <div className="flex w-full justify-center">
         <div className="relative h-[170px] w-[170px]">
           <Avatar
-            className="aspect-square h-full w-full overflow-visible"
+            className="aspect-square h-full w-full rounded-full"
             src={file ? URL.createObjectURL(file) : initUrl}
           />
           <input ref={inputRef} hidden accept="image/*" type="file" onChange={handleChangeImage} />

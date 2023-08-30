@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Control, FieldPath, FieldPathValue, FieldValues } from 'react-hook-form';
 
+import { cn } from '@/lib/utils';
+
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '../form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';
 
@@ -43,7 +45,7 @@ const SelectField = <T extends FieldValues>({
           )}
           <Select onValueChange={field.onChange} defaultValue={field.value}>
             <FormControl>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className={cn('w-full', props.className)}>
                 <SelectValue placeholder={props.placeholder} />
               </SelectTrigger>
             </FormControl>

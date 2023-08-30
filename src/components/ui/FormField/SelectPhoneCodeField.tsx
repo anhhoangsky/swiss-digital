@@ -68,19 +68,23 @@ const SelectPhoneCodeField = <T extends FieldValues>({
                 </SelectTrigger>
               </FormControl>
 
-              <SelectContent className={cn('w-1/2')}>
-                <div className="h-12">holder</div>
+              <SelectContent>
+                <div className="h-12" />
                 {filterData.map((x) => (
                   <SelectItem key={x.value} value={x.value} className="flex items-center space-x-2">
                     <div className="flex items-center space-x-2">
-                      {x.image && <img src={x.image!} alt="" className="h-6 w-6" />}
+                      {x.image && <img src={x.image!} alt="" className="h-6 w-6 object-contain" />}
                       <p>{x.label}</p>
                     </div>
                   </SelectItem>
                 ))}
+                <SelectItem value={'0'} disabled>
+                  {filterData.length === 0 && <small>No Result Found</small>}
+                </SelectItem>
+
                 <input
                   type="text"
-                  className="fixed top-0 z-30 h-12 w-full p-4 outline-none"
+                  className="fixed top-0 z-30 h-11 w-full border-b p-4 outline-none"
                   placeholder="search..."
                   onChange={(e) => handleSearch(e.target.value)}
                 />

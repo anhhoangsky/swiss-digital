@@ -3,6 +3,7 @@ export * from './DatePickerField';
 export * from './DropzoneFolder';
 export * from './DropzoneShapeField';
 export * from './PasswordField';
+export * from './SelectCheckBoxField';
 export * from './SelectField';
 export * from './SelectPhoneCodeField';
 export * from './TextAreaField';

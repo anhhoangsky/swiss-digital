@@ -18,11 +18,11 @@ const Radio: FCC<Props> = ({ label, checked, onClick }) => {
       >
         <div
           className={cn(
-            'rounded-haft border-primary flex h-6 w-6 items-center justify-center border-[3px] p-[3px]',
-            checked ? 'border-primary' : 'border-input'
+            'rounded-haft border-primary-main flex h-6 w-6 items-center justify-center border-[3px] p-[3px]',
+            checked ? 'border-primary-main' : 'border-input'
           )}
         >
-          {checked && <div className="bg-primary rounded-haft h-full w-full"></div>}
+          {checked && <div className="bg-primary-main rounded-haft h-full w-full"></div>}
         </div>
         <p className="capitalize">{label}</p>
       </div>

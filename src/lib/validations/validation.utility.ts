@@ -7,14 +7,16 @@ export function asOptionalField<T extends ZodTypeAny>(schema: T) {
   return schema.optional().or(emptyStringToUndefined);
 }
 
-export const numberRequired = z
-  .number()
-  .or(z.string().transform(Number))
-  .refine((data: any) => {
-    if (!data || data === '') return false;
-    return true;
-  }, 'Required')
-  .refine((data) => {
-    if (Number.isNaN(Number(data))) return false;
-    return true;
-  }, 'invalid number');
+export const numberRequired = (reqMsg?: string) => {
+  return z
+    .number()
+    .or(z.string().transform(Number))
+    .refine((data: any) => {
+      if (!data || data === '') return false;
+      return true;
+    }, reqMsg ?? 'Required')
+    .refine((data) => {
+      if (Number.isNaN(Number(data))) return false;
+      return true;
+    }, 'invalid number');
+};

@@ -1,8 +1,8 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: 'VAR META',
-  description: 'VAR META BOILERPLATE',
+  name: 'DAPP 1.0',
+  description: 'DAPP 1.0',
   url: 'https://localhost:3000',
   ogImage: 'https://localhost:3000/opengraph-image.png',
 };

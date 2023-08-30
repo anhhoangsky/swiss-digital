@@ -17,12 +17,12 @@ const Navbar = () => {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link href="/" legacyBehavior passHref>
+          <Link href="/portfolio" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>Portfolio</NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/" legacyBehavior passHref>
+          <Link href="/token-listing" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>Token Listing</NavigationMenuLink>
           </Link>
         </NavigationMenuItem>

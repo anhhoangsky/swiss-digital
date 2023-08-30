@@ -86,24 +86,10 @@ const ProfileForm: FCC<Props> = () => {
         <div className="">
           <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-[26px] sm:gap-y-[30px] sm:pl-[34px] sm:pr-[45px]">
             <div>
-              <TextField
-                className="text-foreground border-dark-gray disabled:bg-[#E7E7E7]"
-                label="First Name"
-                name="firstName"
-                disabled
-                placeholder="First Name"
-                control={form.control}
-              />
+              <TextField label="First Name" name="firstName" disabled placeholder="First Name" control={form.control} />
             </div>
             <div>
-              <TextField
-                label="Last Name"
-                className="text-foreground border-dark-gray disabled:bg-[#E7E7E7]"
-                name="lastName"
-                disabled
-                placeholder="Last Name"
-                control={form.control}
-              />
+              <TextField label="Last Name" name="lastName" disabled placeholder="Last Name" control={form.control} />
             </div>
             <div>
               <TextField label="Email" name="email" placeholder="Email" control={form.control} />
@@ -135,18 +121,11 @@ const ProfileForm: FCC<Props> = () => {
               </div>
             </div>
             <div>
-              <TextField
-                label="ID"
-                className="text-foreground border-dark-gray disabled:bg-[#E7E7E7]"
-                name="id"
-                disabled
-                placeholder="ID"
-                control={form.control}
-              />
+              <TextField label="ID" name="id" disabled placeholder="ID" control={form.control} />
             </div>
           </div>
           <div className="mt-5 flex gap-5 pl-[34px]">
-            <Button>Save Changes</Button>
+            <Button variant="filled">Save Changes</Button>
             <Button variant="outline" type="button" onClick={handleDiscard}>
               Discard
             </Button>

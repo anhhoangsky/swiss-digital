@@ -35,7 +35,7 @@ const FilterForm: FCC<Props> = (props: Props) => {
   return (
     <div className="col-span-5 mt-5 w-[100%] rounded-sm shadow-md lg:col-span-4 lg:w-[20%]">
       <FormWrapper form={form} onSubmit={handleSubmit}>
-        <div className="border-primary-foreground flex flex-row justify-between border-b-[2px] pb-[10px] pl-[20px] pt-[20px]">
+        <div className="border-primary-foreground flex flex-row justify-between border-b-[2px] pb-[10px] pl-5 pt-5">
           <p className="text-base">Orders Status</p>
           <div className="bg-success-light p-[5px]">
             <p className="text-success text-xs">Completed</p>
@@ -48,7 +48,7 @@ const FilterForm: FCC<Props> = (props: Props) => {
           </div>
           <CopyActive className="cursor-pointer" onClick={handleCopy} />
         </div>
-        <div className="p-[10px]] border-primary-foreground border-b-[2px] px-[20px] py-[10px]">
+        <div className="p-[10px]] border-primary-foreground border-b-[2px] px-5 py-[10px]">
           <DatePickerField className="mb-[10px]" name="from" placeholder="From" control={form.control} />
           <DatePickerField name="to" placeholder="To" control={form.control} />
         </div>
