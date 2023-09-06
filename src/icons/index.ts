@@ -1,3 +1,4 @@
+export { default as Add } from './Add';
 export { default as Address } from './Address';
 export { default as ArrowRight } from './ArrowRight';
 export { default as ArrowSort } from './ArrowSort';
@@ -20,5 +21,6 @@ export { default as Signature } from './Signature';
 export { default as Successful } from './Successful';
 export { default as User } from './User';
 export { default as Verified } from './Verified';
+export { default as Visa } from './Visa';
 export { default as Wallet } from './Wallet';
 export { default as Webcam } from './Webcam';

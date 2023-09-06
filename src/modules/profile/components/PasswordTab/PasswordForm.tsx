@@ -25,7 +25,7 @@ const PasswordForm: FCC<Props> = () => {
             return { message: 'Password is required field' };
           },
         })
-        .min(8)
+        .min(8, 'Password must be at least 8 characters')
         .refine((value) => /[A-Z]/.test(value), {
           message: 'uppercase',
           path: ['password'],
@@ -164,7 +164,7 @@ const PasswordForm: FCC<Props> = () => {
               ></PasswordField>
             </div>
             <div className="flex gap-5">
-              <Button>Save</Button>
+              <Button variant="filled">Save</Button>
               <Button variant="outline" type="button" onClick={handleCancel}>
                 Cancel
               </Button>

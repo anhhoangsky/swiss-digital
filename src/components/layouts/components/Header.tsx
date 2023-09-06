@@ -61,7 +61,7 @@ const Header = () => {
                   })}
                 </DropdownMenuItem>
                 <DropdownMenuItem className="flex justify-end pr-5 outline-none">
-                  <Button className="border-primary text-primary" variant="outline">
+                  <Button variant="outline" className="border-primary-main">
                     Show all Notification
                   </Button>
                 </DropdownMenuItem>

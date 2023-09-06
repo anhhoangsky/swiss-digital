@@ -1,6 +1,7 @@
 import type { VariantProps } from 'class-variance-authority';
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
+import { PatternFormat } from 'react-number-format';
 
 import { cn } from '@/lib/utils';
 
@@ -28,6 +29,7 @@ export const inputVariants = cva(
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement>, VariantProps<typeof inputVariants> {
   errorClassName?: string;
+  format?: string;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -38,4 +40,40 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
 Input.displayName = 'Input';
 
-export { Input };
+const InputCardNumber = React.forwardRef<HTMLInputElement, InputProps>(
+  (
+    {
+      className,
+      placeholder,
+      format = '#### #### #### ####',
+      variant = 'default',
+      inputSize,
+      type,
+      onChange,
+      ...props
+    },
+    ref
+  ) => {
+    return (
+      <PatternFormat
+        format={format}
+        placeholder={placeholder}
+        onValueChange={(values) => {
+          if (onChange) {
+            onChange({
+              target: {
+                name: props.name ?? '',
+                value: values.value,
+              },
+            } as any);
+          }
+        }}
+        customInput={Input}
+      />
+    );
+  }
+);
+
+InputCardNumber.displayName = 'InputCardNumber';
+
+export { Input, InputCardNumber };

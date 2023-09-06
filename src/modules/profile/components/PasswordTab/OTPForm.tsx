@@ -45,7 +45,7 @@ const OTPForm: FCC<Props> = () => {
       {open && (
         <ModalWrapper>
           <div className="flex w-[439px] flex-col items-center justify-center gap-2 px-12 py-5">
-            <Successful className="rounded-haft h-24 w-24 border-[10px] border-[#D6ECD9]" />
+            <Successful className="rounded-haft border-success-light h-24 w-24  border-[10px]" />
             <p className="text-base font-normal">Password changed Successfully!</p>
             <div className="mt-1">
               <Button type="submit" onClick={handleOpen}>

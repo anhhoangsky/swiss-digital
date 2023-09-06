@@ -16,9 +16,18 @@ interface Props<T extends FieldValues = FieldValues> extends InputProps {
   name: FieldPath<T>;
   defaultValue?: FieldPathValue<T, FieldPath<T>>;
   label?: string;
+  format?: string;
 }
 
-const DatePickerField = <T extends FieldValues>({ control, name, label, required, className, ...props }: Props<T>) => {
+const DatePickerField = <T extends FieldValues>({
+  control,
+  name,
+  label,
+  required,
+  className,
+  format = 'MMM DD, YYYY',
+  ...props
+}: Props<T>) => {
   return (
     <FormField
       name={name}
@@ -38,7 +47,7 @@ const DatePickerField = <T extends FieldValues>({ control, name, label, required
                     <Icons.calendar className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
                     <Input
                       className={cn('pl-4', className)}
-                      value={field.value ? dayjs(field.value).format('MMM DD, YYYY') : ''}
+                      value={field.value ? dayjs(field.value).format(format) : ''}
                       placeholder="Pick a date"
                       onChange={() => null}
                       {...props}

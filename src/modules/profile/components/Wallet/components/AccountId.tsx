@@ -1,7 +1,7 @@
-import { Copy } from 'lucide-react';
 import React from 'react';
 
 import { useCopy } from '@/hooks/useCopy';
+import { Copy } from '@/icons';
 import type { FCC } from '@/types';
 
 interface Props {}

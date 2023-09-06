@@ -45,15 +45,19 @@ export type SignUpStep = (typeof signUpSteps)[number];
 interface ISignUpStore {
   current: SignUpStep;
   states: Record<SignUpStep, IInvestorsType | IPersonalInfo | IInvestType | Object>;
+}
+
+interface ISignUpStoreFn {
   nextStep: () => void;
   prevStep: () => void;
   setPersonalInfo: (personalInfo: IPersonalInfo) => void;
   setAddress: (address: IAddress) => void;
   setIDDetail: (idDetail: IDDetail) => void;
   setInvestType: (type: 'individual' | 'corporate') => void;
+  reset: () => void;
 }
 
-export const useSignUpStoreBase = create<ISignUpStore>((set) => ({
+const initialState: ISignUpStore = {
   current: 'CHOOSE_TYPE',
   states: {
     ADDRESS: {},
@@ -64,6 +68,10 @@ export const useSignUpStoreBase = create<ISignUpStore>((set) => ({
     TOKEN_WALLET: {},
     KYC_VERIFICATION: {},
   },
+};
+
+export const useSignUpStoreBase = create<ISignUpStore & ISignUpStoreFn>((set) => ({
+  ...initialState,
   nextStep: () => {
     set((state) => ({ current: signUpSteps[signUpSteps.indexOf(state.current) + 1] }));
   },
@@ -79,6 +87,7 @@ export const useSignUpStoreBase = create<ISignUpStore>((set) => ({
   setIDDetail: (idDetail: IDDetail) => {
     set((state) => ({ states: { ...state.states, ID_DETAIL: idDetail } }));
   },
+  reset: () => set(initialState),
   setInvestType: (type: 'individual' | 'corporate') => {
     set((state) => ({
       states: { ...state.states, CHOOSE_TYPE: { individual: false, corporate: false, [type]: true } },

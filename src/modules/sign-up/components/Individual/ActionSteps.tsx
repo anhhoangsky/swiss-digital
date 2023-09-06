@@ -8,19 +8,17 @@ import type { FCC } from '@/types';
 interface Props {}
 
 const ActionSteps: FCC<Props> = () => {
-  const { prevStep } = useSignUpStore();
+  const { prevStep, reset } = useSignUpStore();
   const router = useRouter();
   return (
     <>
-      <div className="flex justify-between">
-        <Button variant="outline" onClick={prevStep}>
-          Back
-        </Button>
+      <div className="flex justify-end">
         <div className="flex gap-2">
           <Button
             type="button"
-            onClick={() => {
-              router.push('/profile');
+            onClick={async () => {
+              await router.push('/profile');
+              reset();
             }}
             variant="ghost"
           >
