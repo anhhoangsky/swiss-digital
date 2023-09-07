@@ -22,7 +22,7 @@ const TokenDetailPage: FCC<Props> = () => {
       <div className="mt-5 flex justify-between">
         <h1 className="text-xl">The Hashgraph Association T1</h1>
         <Link href="/token-payment" legacyBehavior passHref>
-          <Button variant="filled" className="px-6 py-2">
+          <Button className="px-6 py-2" variant="filled">
             Buy
           </Button>
         </Link>

@@ -95,32 +95,62 @@ const TokenWallet: FCC<Props> = () => {
                 ></PasswordField>
               </div>
               <div className="grid grid-cols-1 gap-y-1 sm:col-span-2 sm:grid-cols-4">
-                <div className="flex items-center gap-1">
-                  <Check width={18} height={18} checked={/[a-z]/.test(form.watch('password') ?? '')} />
+                <div className="flex gap-1 lg:items-center">
+                  <Check
+                    className="min-w-[18px]"
+                    width={18}
+                    height={18}
+                    checked={/[a-z]/.test(form.watch('password') ?? '')}
+                  />
                   <p className="text-sm font-medium">At Least one lowercase character</p>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Check width={18} height={18} checked={/[0-9]/.test(form.watch('password') ?? '')} />
+                <div className="flex gap-1 lg:items-center">
+                  <Check
+                    className="min-w-[18px]"
+                    width={18}
+                    height={18}
+                    checked={/[0-9]/.test(form.watch('password') ?? '')}
+                  />
                   <p className="text-sm font-medium">At least one number character</p>
                 </div>
                 <div
-                  className={cn('flex items-center gap-1', {
+                  className={cn('flex gap-1 lg:items-center', {
                     'text-error': form.formState.errors.password?.type === 'too_small',
                   })}
                 >
-                  <Check width={18} height={18} checked={(form.watch('password') ?? '').length >= 8} />
+                  <Check
+                    className="min-w-[18px]"
+                    width={18}
+                    height={18}
+                    checked={(form.watch('password') ?? '').length >= 8}
+                  />
                   <p className="text-sm font-medium">8 character’s minimum</p>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Check width={18} height={18} checked={/[A-Z]/.test(form.watch('password') ?? '')} />
+                <div className="flex gap-1 lg:items-center">
+                  <Check
+                    className="min-w-[18px]"
+                    width={18}
+                    height={18}
+                    checked={/[A-Z]/.test(form.watch('password') ?? '')}
+                  />
                   <p className="text-sm font-medium">At least one uppercase character</p>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Check width={18} height={18} checked={/[^a-zA-Z0-9]/.test(form.watch('password') ?? '')} />
+                <div className="flex gap-1 lg:items-center">
+                  <Check
+                    className="min-w-[18px]"
+                    width={18}
+                    height={18}
+                    checked={/[^a-zA-Z0-9]/.test(form.watch('password') ?? '')}
+                  />
                   <p className="text-sm font-medium">At least one special character</p>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Check width={18} height={18} checked={/^\S*$/.test(form.watch('password') ?? '')} />
+                <div className="flex gap-1 lg:items-center">
+                  <Check
+                    className="min-w-[18px]"
+                    width={18}
+                    height={18}
+                    checked={/^\S*$/.test(form.watch('password') ?? '')}
+                  />
                   <p className="text-sm font-medium">Without any space</p>
                 </div>
               </div>

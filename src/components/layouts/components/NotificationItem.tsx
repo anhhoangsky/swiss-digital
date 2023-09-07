@@ -12,7 +12,7 @@ const NotificationItem: FCC<Props> = ({ time, title }) => {
 
   return (
     <>
-      <div className="flex flex-row items-center justify-between gap-6 border-b border-slate-100 px-6 hover:bg-slate-100">
+      <div className="flex max-w-sm flex-row items-center justify-between gap-6 border-b border-slate-100 px-6 hover:bg-slate-100 sm:max-w-md md:max-w-none">
         <div className="flex flex-col py-2">
           <p className="cursor-pointer">{title}</p>
           <p className="cursor-pointer">{time}</p>

@@ -10,7 +10,7 @@ interface Props {}
 const TokenListingPage: FCC<Props> = () => {
   return (
     <div className="mx-8 mt-5">
-      <div className="flex justify-between">
+      <div className="flex flex-col justify-between sm:flex-row">
         <h1 className="text-3xl">Token Listing</h1>
         <SearchBox />
       </div>

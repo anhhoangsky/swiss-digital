@@ -84,20 +84,29 @@ const PasswordForm: FCC<Props> = () => {
     form.reset();
     setForgotPassword(true);
   };
-  console.log(form.formState.errors);
   return (
     <>
       <FormWrapper form={form} onSubmit={handleSubmit}>
         <h2 className="mt-5 pl-5 text-3xl">Change Password</h2>
-        <div className="flex p-5">
-          <div className="w-1/3">
+        <div className="flex flex-wrap space-x-1 p-5 sm:flex-nowrap">
+          <div className="w-full sm:w-1/2 md:w-1/3">
             <div className="mt-2 grid grid-cols-1 gap-y-1">
               <div className="flex items-center gap-1">
-                <Check width={18} height={18} checked={/[a-z]/.test(form.watch('password') ?? '')} />
+                <Check
+                  className="min-w-[18px]"
+                  width={18}
+                  height={18}
+                  checked={/[a-z]/.test(form.watch('password') ?? '')}
+                />
                 <p className="text-sm font-medium">At Least one lowercase character</p>
               </div>
               <div className="flex items-center gap-1">
-                <Check width={18} height={18} checked={/[0-9]/.test(form.watch('password') ?? '')} />
+                <Check
+                  className="min-w-[18px]"
+                  width={18}
+                  height={18}
+                  checked={/[0-9]/.test(form.watch('password') ?? '')}
+                />
                 <p className="text-sm font-medium">At least one number character</p>
               </div>
               <div
@@ -105,23 +114,44 @@ const PasswordForm: FCC<Props> = () => {
                   'text-error': form.formState.errors.password?.type === 'too_small',
                 })}
               >
-                <Check width={18} height={18} checked={(form.watch('password') ?? '').length >= 8} />
+                <Check
+                  className="min-w-[18px]"
+                  width={18}
+                  height={18}
+                  checked={(form.watch('password') ?? '').length >= 8}
+                />
                 <p className="text-sm font-medium">8 character’s minimum</p>
               </div>
               <div className="flex items-center gap-1">
-                <Check width={18} height={18} checked={/[A-Z]/.test(form.watch('password') ?? '')} />
+                <Check
+                  className="min-w-[18px]"
+                  width={18}
+                  height={18}
+                  checked={/[A-Z]/.test(form.watch('password') ?? '')}
+                />
                 <p className="text-sm font-medium">At least one uppercase character</p>
               </div>
               <div className="flex items-center gap-1">
-                <Check width={18} height={18} checked={/[^a-zA-Z0-9]/.test(form.watch('password') ?? '')} />
+                <Check
+                  className="min-w-[18px]"
+                  width={18}
+                  height={18}
+                  checked={/[^a-zA-Z0-9]/.test(form.watch('password') ?? '')}
+                />
                 <p className="text-sm font-medium">At least one special character</p>
               </div>
               <div className="flex items-center gap-1">
-                <Check width={18} height={18} checked={/^\S*$/.test(form.watch('password') ?? '')} />
+                <Check
+                  className="min-w-[18px]"
+                  width={18}
+                  height={18}
+                  checked={/^\S*$/.test(form.watch('password') ?? '')}
+                />
                 <p className="text-sm font-medium">Without any space</p>
               </div>
               <div className="flex items-center gap-1">
                 <Check
+                  className="min-w-[18px]"
                   width={18}
                   height={18}
                   checked={
@@ -132,7 +162,7 @@ const PasswordForm: FCC<Props> = () => {
               </div>
             </div>
           </div>
-          <div className="flex w-2/3 flex-col gap-5">
+          <div className="flex w-full flex-col gap-5 sm:w-1/2 md:w-2/3">
             <div className={cn({ hidden: isForgotPassword })}>
               <PasswordField
                 name="oldPassword"
@@ -163,7 +193,7 @@ const PasswordForm: FCC<Props> = () => {
                 showMessage={true}
               ></PasswordField>
             </div>
-            <div className="flex gap-5">
+            <div className="flex flex-wrap gap-5">
               <Button variant="filled">Save</Button>
               <Button variant="outline" type="button" onClick={handleCancel}>
                 Cancel

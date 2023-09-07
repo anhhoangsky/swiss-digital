@@ -30,7 +30,9 @@ const OTPForm: FCC<Props> = () => {
           renderInput={({ style, ...props }) => <OTPInputRender {...props} />}
         />
         <div className="mb-2 flex gap-5">
-          <Button onClick={handleOpen}>Validate</Button>
+          <Button onClick={handleOpen} variant="filled">
+            Validate
+          </Button>
           <Button
             variant="outline"
             className="text-primary"
@@ -45,7 +47,7 @@ const OTPForm: FCC<Props> = () => {
       {open && (
         <ModalWrapper>
           <div className="flex w-[439px] flex-col items-center justify-center gap-2 px-12 py-5">
-            <Successful className="rounded-haft border-success-light h-24 w-24  border-[10px]" />
+            <Successful className="rounded-haft border-success-light h-24 w-24 border-[10px]" />
             <p className="text-base font-normal">Password changed Successfully!</p>
             <div className="mt-1">
               <Button type="submit" onClick={handleOpen}>

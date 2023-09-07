@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useMemo, useState } from 'react';
 import type { Control, FieldPath, FieldPathValue, FieldValues } from 'react-hook-form';
 
@@ -23,7 +24,7 @@ interface Props<T extends FieldValues = FieldValues> extends React.SelectHTMLAtt
   data: IData[];
 }
 
-const SelectPhoneCodeField = <T extends FieldValues>({
+const BaseSelectPhoneCodeField = <T extends FieldValues>({
   name,
   defaultValue,
   control,
@@ -37,10 +38,11 @@ const SelectPhoneCodeField = <T extends FieldValues>({
     setSearchValue(value);
   }, 800);
 
-  const filterData = useMemo(
-    () => data.filter((x) => x.value.toLowerCase().includes(searchValue.toLowerCase())),
-    [data, searchValue]
-  );
+  const filterData = useMemo(() => {
+    const lowerSearchValue = searchValue.toLowerCase();
+    if (searchValue === '') return data;
+    return data.filter((x) => x.value.toLowerCase().includes(lowerSearchValue));
+  }, [data, searchValue]);
 
   return (
     <FormField
@@ -73,7 +75,7 @@ const SelectPhoneCodeField = <T extends FieldValues>({
                 {filterData.map((x) => (
                   <SelectItem key={x.value} value={x.value} className="flex items-center space-x-2">
                     <div className="flex items-center space-x-2">
-                      {x.image && <img src={x.image!} alt="" className="h-6 w-6 object-contain" />}
+                      {x.image && <Image src={x.image!} width={24} height={24} alt="" />}
                       <p>{x.label}</p>
                     </div>
                   </SelectItem>
@@ -97,5 +99,7 @@ const SelectPhoneCodeField = <T extends FieldValues>({
     />
   );
 };
+
+const SelectPhoneCodeField = React.memo(BaseSelectPhoneCodeField) as typeof BaseSelectPhoneCodeField;
 
 export { SelectPhoneCodeField };

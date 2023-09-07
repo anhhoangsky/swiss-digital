@@ -10,11 +10,11 @@ interface Props {}
 const PortfolioPage: FCC<Props> = () => {
   return (
     <div className="mx-8 mt-5">
-      <div className="flex justify-between">
+      <div className="flex flex-col justify-between sm:flex-row">
         <h1 className="text-3xl">Portfolio</h1>
         <SearchBox />
       </div>
-      <div className="mt-6">
+      <div className="my-6">
         <PortfolioTable />
       </div>
     </div>

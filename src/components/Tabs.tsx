@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import type { FC } from 'react';
+import { type FC, memo, useId } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -16,6 +16,8 @@ interface Props {
 }
 
 const Tabs: FC<Props> = ({ data, onChange, value, horizontal = false }) => {
+  const id = useId();
+
   return (
     <div className={cn({ 'rounded-sm shadow-md': !horizontal })}>
       <ul
@@ -23,7 +25,7 @@ const Tabs: FC<Props> = ({ data, onChange, value, horizontal = false }) => {
           'flex-row gap-3 border-b-2 py-0 md:justify-between': horizontal,
         })}
       >
-        {data.map((tab) => (
+        {data.map((tab, i) => (
           <li
             onClick={() => onChange(tab.value)}
             className={cn(
@@ -39,7 +41,7 @@ const Tabs: FC<Props> = ({ data, onChange, value, horizontal = false }) => {
             {tab.label}
             {value === tab.value ? (
               <motion.div
-                layoutId="underline"
+                layoutId={`${id}}`}
                 className={cn(
                   'bg-primary-main absolute right-0 z-10 -mb-[2px] h-full w-1',
                   horizontal ? 'bottom-0 h-1 w-full' : 'right-0'
@@ -54,4 +56,4 @@ const Tabs: FC<Props> = ({ data, onChange, value, horizontal = false }) => {
   );
 };
 
-export default Tabs;
+export default memo(Tabs);

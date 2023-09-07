@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -71,12 +71,16 @@ const ProfileForm: FCC<Props> = () => {
   const handleChoseGender = (gender: 'male' | 'female') => {
     form.setValue('gender', gender);
   };
-  const countries = COUNTRIES_LIST.map((item) => {
-    return {
-      label: `+${item.countryCallingCode}`,
-      value: `${item.countryCallingCode}-${item.countryCode}`,
-    };
-  });
+  const countries = useMemo(
+    () =>
+      COUNTRIES_LIST.map((item) => {
+        return {
+          label: `+${item.countryCallingCode}`,
+          value: `${item.countryCallingCode}-${item.countryCode}`,
+        };
+      }),
+    []
+  );
   const handleDiscard = () => {
     form.reset();
   };
@@ -84,7 +88,7 @@ const ProfileForm: FCC<Props> = () => {
     <>
       <FormWrapper form={form} onSubmit={handleSubmit}>
         <div className="">
-          <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-[26px] sm:gap-y-[30px] sm:pl-[34px] sm:pr-[45px]">
+          <div className="grid grid-cols-1 sm:gap-x-[26px] sm:gap-y-[30px] sm:pl-[34px] sm:pr-[45px] xl:grid-cols-2">
             <div>
               <TextField label="First Name" name="firstName" disabled placeholder="First Name" control={form.control} />
             </div>
@@ -124,7 +128,7 @@ const ProfileForm: FCC<Props> = () => {
               <TextField label="ID" name="id" disabled placeholder="ID" control={form.control} />
             </div>
           </div>
-          <div className="mt-5 flex gap-5 pl-[34px]">
+          <div className="mt-5 flex gap-5 sm:pl-[34px]">
             <Button variant="filled">Save Changes</Button>
             <Button variant="outline" type="button" onClick={handleDiscard}>
               Discard

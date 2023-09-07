@@ -5,13 +5,15 @@ import {
   DropdownMenuTrigger,
 } from '@radix-ui/react-dropdown-menu';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import React from 'react';
 
 import Logo from '@/components/Logo';
 import { Button } from '@/components/ui/button';
-import { Ring, User } from '@/icons';
+import { Logout, Ring, User } from '@/icons';
 import { ROUTE } from '@/types';
 
+import BurgerMenu from './BurgerMenu';
 import Navbar from './Navbar';
 import NotificationItem from './NotificationItem';
 
@@ -35,6 +37,8 @@ const NotificationsItem = [
 ];
 
 const Header = () => {
+  const router = useRouter();
+  const [open, setOpen] = React.useState(false);
   return (
     <header className="h-header z-header fixed left-0 top-0 flex w-full items-center justify-between shadow-md backdrop-blur-lg">
       <div className={'container flex items-center justify-between'}>
@@ -44,7 +48,7 @@ const Header = () => {
           </Link>
         </div>
         <>
-          <div className="">
+          <div className="hidden md:block">
             <Navbar />
           </div>
           <div className="flex min-w-[150px] gap-2">
@@ -60,8 +64,8 @@ const Header = () => {
                     return <NotificationItem key={item.title} time={item.time} title={item.title} />;
                   })}
                 </DropdownMenuItem>
-                <DropdownMenuItem className="flex justify-end pr-5 outline-none">
-                  <Button variant="outline" className="border-primary-main">
+                <DropdownMenuItem className="flex justify-end pr-5 pt-1 outline-none">
+                  <Button className="border-primary-main text-primary-main" variant="outline">
                     Show all Notification
                   </Button>
                 </DropdownMenuItem>
@@ -73,7 +77,34 @@ const Header = () => {
                   <User />
                 </div>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="m-2 rounded-md bg-slate-50 py-2 shadow-md"></DropdownMenuContent>
+              <DropdownMenuContent className="m-2 min-w-[280px] rounded-md bg-slate-50 shadow-md">
+                <DropdownMenuItem
+                  className="flex cursor-pointer items-center justify-start border-b-[1px] px-2 py-1 pr-5 text-sm outline-none hover:bg-slate-100"
+                  onClick={() => {
+                    router.push(ROUTE.PROFILE);
+                  }}
+                >
+                  <User />
+                  <span className="ml-2">Account Setting</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex cursor-pointer items-center justify-start px-2 py-1 pr-5 text-sm outline-none hover:bg-slate-100"
+                  onClick={() => {
+                    router.push(ROUTE.PROFILE);
+                  }}
+                >
+                  <Logout />
+                  <span className="ml-2">Logout Profile</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu open={open} onOpenChange={setOpen}>
+              <DropdownMenuTrigger className="block outline-none md:hidden">
+                <BurgerMenu open={open} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="m-2 rounded-md bg-slate-50 py-2 shadow-md">
+                <Navbar />
+              </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </>

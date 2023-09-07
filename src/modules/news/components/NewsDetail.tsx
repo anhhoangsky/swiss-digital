@@ -29,7 +29,7 @@ const NewsDetail: FCC<Props> = (props: Props) => {
           quia voluptas sit aspernatur Nemo enim ipsam voluptatem quia voluptas sit aspernatur Nemo enim ipsam
           voluptatem quia voluptas sit aspernatur Nemo enim ipsam voluptatem quia voluptas sit aspernatur
         </p>
-        <Button className="mt-[30px]" onClick={handleCloseModalDetail} type="button">
+        <Button className="mt-[30px]" onClick={handleCloseModalDetail} type="button" variant="filled">
           Close
         </Button>
       </div>

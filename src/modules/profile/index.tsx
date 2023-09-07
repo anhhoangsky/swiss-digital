@@ -6,8 +6,8 @@ import type { FCC } from '@/types';
 import MenuTabs from './components/MenuTabs';
 import PasswordTab from './components/PasswordTab';
 import ProfileInfo from './components/ProfileSetting';
-import TransactionHistory from './components/TransactionHistory/indext';
-import VerificaionTab from './components/Verification';
+import TransactionHistory from './components/TransactionHistory';
+import VerificationTab from './components/Verification';
 import Wallet from './components/Wallet';
 
 interface Props {}
@@ -23,9 +23,9 @@ const ProfilePage: FCC<Props> = () => {
         <div className="col-span-5 lg:col-span-1">
           <MenuTabs />
         </div>
-        <div className="col-span-5 rounded-sm shadow-md lg:col-span-4">
+        <div className="col-span-5 mb-6 rounded-sm shadow-md lg:col-span-4">
           {(!tab || tab === 'profile') && <ProfileInfo />}
-          {tab === 'verification' && <VerificaionTab />}
+          {tab === 'verification' && <VerificationTab />}
           {tab === 'wallet' && <Wallet />}
           {tab === 'transaction-history' && <TransactionHistory />}
           {tab === 'password' && <PasswordTab />}

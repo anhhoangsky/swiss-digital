@@ -51,7 +51,7 @@ const MyApp: FC<AppPropsWithLayout> = (props) => {
           startPosition={0.3}
           stopDelayMs={200}
           height={3}
-          showOnShallow={true}
+          showOnShallow={false}
         />
       </div>
     </>

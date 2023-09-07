@@ -15,14 +15,14 @@ import { ROUTE } from '@/types';
 const Navbar = () => {
   return (
     <NavigationMenu>
-      <NavigationMenuList>
+      <NavigationMenuList className="flex-col md:flex-row">
         <NavigationMenuItem>
-          <Link href="/portfolio" legacyBehavior passHref>
+          <Link href={ROUTE.PORTFOLIO} legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>Portfolio</NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/token-listing" legacyBehavior passHref>
+          <Link href={ROUTE.TOKEN_LISTING} legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>Token Listing</NavigationMenuLink>
           </Link>
         </NavigationMenuItem>

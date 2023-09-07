@@ -11,6 +11,7 @@ export { default as History } from './History';
 export { default as IconNotTick } from './IconNotTick';
 export { default as IconTick } from './IconTick';
 export { default as Lock } from './Lock';
+export { default as Logout } from './Logout';
 export { default as NextArrow } from './NextArrow';
 export { default as OpenInNew } from './OpenInNew';
 export { default as Personal } from './Personal';

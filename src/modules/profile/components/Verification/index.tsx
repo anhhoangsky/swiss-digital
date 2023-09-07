@@ -4,7 +4,7 @@ import type { FCC } from '@/types';
 
 import FieldValue from './components/FieldValue';
 
-const VerificaionTab: FCC = () => {
+const VerificationTab: FCC = () => {
   return (
     <div className="p-5">
       <p className="mb-5 text-2xl">Verification</p>
@@ -38,4 +38,4 @@ const VerificaionTab: FCC = () => {
   );
 };
 
-export default VerificaionTab;
+export default VerificationTab;

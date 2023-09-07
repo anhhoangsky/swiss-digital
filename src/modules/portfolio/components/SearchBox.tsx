@@ -8,10 +8,10 @@ interface Props {}
 
 const SearchBox: FCC<Props> = (props) => {
   return (
-    <div className="mx-8">
-      <div className="relative">
+    <div className="sm:mx-8">
+      <div className="relative w-fit">
         <Icons.search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
-        <Input className="w-80 pl-4 " placeholder="Search Token" onChange={() => null} {...props} />
+        <Input className="pl-4 sm:w-80 " placeholder="Search Token" onChange={() => null} {...props} />
       </div>
     </div>
   );
