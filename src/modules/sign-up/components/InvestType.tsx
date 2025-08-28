@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { cn } from '@/lib/utils';
-import type { IInvestType } from '@/stores/SignUpStore';
 import { useSignUpStore } from '@/stores/SignUpStore';
 import type { FCC } from '@/types';
 
@@ -26,14 +25,14 @@ const InvestType: FCC<Props> = ({ imgSrc, investType }) => {
       >
         <div
           className={cn('aspect-[0.8] w-[200px] justify-between py-5 shadow-md hover:shadow-lg', {
-            'border-primary-main rounded-sm border-b-[7px]': (CHOOSE_TYPE as IInvestType)[investType],
+            'border-primary-main rounded-sm border-b-[7px]': CHOOSE_TYPE[investType],
           })}
         >
           <img src={imgSrc} alt="" className="object-cover" />
         </div>
         <p
           className={cn('text-2xl capitalize', {
-            'text-primary-main font-bold': (CHOOSE_TYPE as IInvestType)[investType],
+            'text-primary-main font-bold': CHOOSE_TYPE[investType],
           })}
         >
           {investType}

@@ -1,6 +1,7 @@
 import { createSelectorFunctions } from 'auto-zustand-selectors-hook';
 import { create } from 'zustand';
 
+// 1) Bước & thứ tự
 export const signUpSteps = [
   'CHOOSE_TYPE',
   'PERSONAL_INFO',
@@ -10,20 +11,24 @@ export const signUpSteps = [
   'KYC_VERIFICATION',
   'TOKEN_WALLET',
 ] as const;
+export type SignUpStep = (typeof signUpSteps)[number];
 
-type IInvestorsType = {
-  individual: boolean;
-  corporate: boolean;
-};
+const stepIndex: Record<SignUpStep, number> = Object.fromEntries(signUpSteps.map((k, i) => [k, i] as const)) as Record<
+  SignUpStep,
+  number
+>;
 
+const clampStep = (i: number) => Math.max(0, Math.min(i, signUpSteps.length - 1));
+
+// 2) Kiểu dữ liệu từng step (type-safe per step)
+export type IInvestType = { individual: boolean; corporate: boolean };
 export type IPersonalInfo = {
   firstName: string;
   lastName: string;
   phoneCode: string;
   phoneNumber: string;
-  dob?: Date;
+  dob?: string; // ISO string nếu muốn persist an toàn
 };
-
 export type IAddress = {
   address: string;
   city: string;
@@ -33,66 +38,88 @@ export type IAddress = {
 export type IDDetail = {
   passport: string;
   issuingCountry: string;
-  issuanceDate: Date;
-  expDate: Date;
+  issuanceDate: string; // ISO
+  expDate: string; // ISO
   nationality: string;
   identificationType: string;
 };
 
-export type IInvestType = { individual: boolean; corporate: boolean };
-
-export type SignUpStep = (typeof signUpSteps)[number];
-interface ISignUpStore {
-  current: SignUpStep;
-  states: Record<SignUpStep, IInvestorsType | IPersonalInfo | IInvestType | Object>;
-}
-
-interface ISignUpStoreFn {
-  nextStep: () => void;
-  prevStep: () => void;
-  setPersonalInfo: (personalInfo: IPersonalInfo) => void;
-  setAddress: (address: IAddress) => void;
-  setIDDetail: (idDetail: IDDetail) => void;
-  setInvestType: (type: 'individual' | 'corporate') => void;
-  reset: () => void;
-}
-
-const initialState: ISignUpStore = {
-  current: 'CHOOSE_TYPE',
-  states: {
-    ADDRESS: {},
-    CHOOSE_TYPE: { individual: true, corporate: false },
-    ID_DETAIL: {},
-    KYC: {},
-    PERSONAL_INFO: { firstName: '', lastName: '', phoneCode: '', phoneNumber: '' },
-    TOKEN_WALLET: {},
-    KYC_VERIFICATION: {},
-  },
+// 3) Ánh xạ step -> shape data
+export type StateByStep = {
+  CHOOSE_TYPE: IInvestType;
+  PERSONAL_INFO: IPersonalInfo;
+  ADDRESS: IAddress;
+  ID_DETAIL: IDDetail;
+  KYC: Record<string, unknown>;
+  KYC_VERIFICATION: Record<string, unknown>;
+  TOKEN_WALLET: Record<string, unknown>;
 };
 
-export const useSignUpStoreBase = create<ISignUpStore & ISignUpStoreFn>((set) => ({
+// 4) State + Actions
+type StoreState = {
+  current: SignUpStep;
+  states: StateByStep;
+};
+type StoreActions = {
+  goTo: (step: SignUpStep) => void;
+  nextStep: () => void;
+  prevStep: () => void;
+  // setter tổng quát theo step (type-safe theo K)
+  setStepData: <K extends SignUpStep>(step: K, data: StateByStep[K]) => void;
+
+  // sugar methods
+  setInvestType: (type: 'individual' | 'corporate') => void;
+  reset: () => void;
+};
+
+// 5) Initial state (đầy đủ, đúng shape)
+const initialState: StoreState = {
+  current: 'CHOOSE_TYPE',
+  states: {
+    CHOOSE_TYPE: { individual: true, corporate: false },
+    PERSONAL_INFO: { firstName: '', lastName: '', phoneCode: '', phoneNumber: '' },
+    ADDRESS: { address: '', city: '', zipCode: '', country: '' },
+    ID_DETAIL: {
+      passport: '',
+      issuingCountry: '',
+      issuanceDate: '',
+      expDate: '',
+      nationality: '',
+      identificationType: '',
+    },
+    KYC: {},
+    KYC_VERIFICATION: {},
+    TOKEN_WALLET: {},
+  },
+} as const;
+
+export const useSignUpStoreBase = create<StoreState & StoreActions>()((set, get) => ({
   ...initialState,
+
+  goTo: (step) => set({ current: step }),
+
   nextStep: () => {
-    set((state) => ({ current: signUpSteps[signUpSteps.indexOf(state.current) + 1] }));
+    const idx = stepIndex[get().current];
+    set({ current: signUpSteps[clampStep(idx + 1)] });
   },
+
   prevStep: () => {
-    set((state) => ({ current: signUpSteps[signUpSteps.indexOf(state.current) - 1] }));
+    const idx = stepIndex[get().current];
+    set({ current: signUpSteps[clampStep(idx - 1)] });
   },
-  setPersonalInfo: (personalInfo: IPersonalInfo) => {
-    set((state) => ({ states: { ...state.states, PERSONAL_INFO: personalInfo } }));
-  },
-  setAddress: (address: IAddress) => {
-    set((state) => ({ states: { ...state.states, ADDRESS: address } }));
-  },
-  setIDDetail: (idDetail: IDDetail) => {
-    set((state) => ({ states: { ...state.states, ID_DETAIL: idDetail } }));
-  },
+
+  setStepData: (step, data) => set((s) => ({ states: { ...s.states, [step]: data } })),
+
+  setInvestType: (type) =>
+    set((s) => ({
+      states: {
+        ...s.states,
+        CHOOSE_TYPE: { individual: false, corporate: false, [type]: true } as IInvestType,
+      },
+    })),
+
   reset: () => set(initialState),
-  setInvestType: (type: 'individual' | 'corporate') => {
-    set((state) => ({
-      states: { ...state.states, CHOOSE_TYPE: { individual: false, corporate: false, [type]: true } },
-    }));
-  },
 }));
 
+// 6) Tạo selectors tự động để hạn chế re-render
 export const useSignUpStore = createSelectorFunctions(useSignUpStoreBase);
